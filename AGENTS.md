@@ -28,3 +28,7 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Architecture
+- Use TanStack Start file routes and shared presentation components for the institutional website, so each section can be visited directly.
+- Provide manifest-only home-screen support; do not add offline caching without an explicit requirement.

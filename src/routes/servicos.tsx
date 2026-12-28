@@ -1,0 +1,6 @@
+import { createFileRoute } from '@tanstack/react-router';
+import { Check, ShieldCheck } from 'lucide-react';
+import { PageIntro, ContactBanner } from '@/components/site/layout';
+import { services, pageHead } from '@/components/site/content';
+export const Route=createFileRoute('/servicos')({head:()=>pageHead('Serviços','Licenciamento ambiental, mineração e ANM, recursos hídricos, rural e florestal, saneamento, laudos e perícias.'),component:Services});
+function Services(){return <><PageIntro label="ÁREAS DE ATUAÇÃO" title="Soluções integradas. Segurança em cada etapa." text="Um portfólio técnico para diferentes empreendimentos, da análise inicial ao acompanhamento do processo."/><section className="container detail-grid">{services.map((s,i)=><article className="detail-card" id={`area-${i}`} key={s.title}><div className={`service-icon tone-${i}`}><s.icon size={28}/></div><h2>{s.title}</h2><p>{s.text}</p><ul>{s.items.map(item=><li key={item}><Check size={16}/>{item}</li>)}</ul></article>)}</section><div className="container technical-note"><ShieldCheck/><p>Estudos, laudos e relatórios com responsabilidade profissional e ART quando aplicável. Escopo e entregáveis definidos conforme as necessidades do empreendimento.</p></div><ContactBanner/></>}
